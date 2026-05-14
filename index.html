@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SGSI em Crise – Simulador Gamificado de Gestão de Segurança da Informação. Prof.ª Maristela Oliveira.">
+  <meta name="theme-color" content="#050a05">
+  <title>SGSI em Crise – Simulador de Segurança da Informação</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="assets/images/EstrelaLogo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ══ Acessibilidade: Skip Navigation ══════════════════════════ -->
+<a class="skip-nav" href="#main-content">Pular para o conteúdo principal</a>
+
+<!-- ══ Região de anúncios para leitores de tela ══════════════════ -->
+<div id="aria-announcer" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+<!-- ══ Canvas: Chuva Matrix (fundo) ══════════════════════════════ -->
+<canvas id="matrix-rain" aria-hidden="true"></canvas>
+
+<!-- ══ Overlay de Crise ═══════════════════════════════════════════ -->
+<div id="crisis-overlay" aria-hidden="true"></div>
+
+<!-- ══ Toasts ════════════════════════════════════════════════════ -->
+<div id="toast-container" aria-live="polite" aria-atomic="false" aria-label="Notificações"></div>
+
+<!-- ══ Modal: Transição de Fase ══════════════════════════════════ -->
+<div id="phase-modal" role="dialog" aria-modal="true" aria-labelledby="phase-modal-title" aria-hidden="true">
+  <div class="phase-modal-box">
+    <div class="phase-modal-number" id="phase-modal-number">FASE 2</div>
+    <div class="phase-modal-title" id="phase-modal-title">OPERAÇÃO</div>
+    <p class="phase-modal-desc" id="phase-modal-desc"></p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     TELA 1: LOGIN
+     ════════════════════════════════════════════════════════════════ -->
+<main id="screen-login" class="screen active" role="main" id="main-content">
+  <div class="login-container">
+
+    <div class="login-logo" role="banner">
+      <h1 aria-label="SGSI em Crise – Simulador de Segurança da Informação">SGSI EM CRISE</h1>
+      <p class="subtitle">SIMULADOR GAMIFICADO DE GESTÃO DE SEGURANÇA DA INFORMAÇÃO</p>
+      <p class="company">StelaCore Systems</p>
+      <p class="version">v1.0 &nbsp;|&nbsp; Prof.ª Maristela Oliveira &nbsp;|&nbsp; ISO/IEC 27001</p>
+    </div>
+
+    <hr class="login-divider" aria-hidden="true">
+
+    <form id="login-form" novalidate aria-label="Formulário de acesso ao simulador">
+      <div class="form-group">
+        <label for="player-name">Nome</label>
+        <input
+          type="text" id="player-name" name="nome"
+          placeholder="Ex: João"
+          autocomplete="given-name"
+          required
+          aria-required="true"
+          aria-describedby="login-hint"
+          maxlength="40">
+      </div>
+      <div class="form-group">
+        <label for="player-surname">Sobrenome</label>
+        <input
+          type="text" id="player-surname" name="sobrenome"
+          placeholder="Ex: Silva"
+          autocomplete="family-name"
+          required
+          aria-required="true"
+          maxlength="40">
+      </div>
+      <p id="login-hint" class="sr-only">
+        Insira seu nome completo. Esses dados aparecerão no certificado ao final da simulação.
+      </p>
+      <button type="submit" id="btn-start" class="btn-primary">
+        ▶ INICIAR SIMULAÇÃO
+      </button>
+    </form>
+
+    <footer class="login-footer">
+      <p>Categoria: Simulação Estratégica Educacional &nbsp;·&nbsp; Disciplina: Gestão de SI</p>
+      <p style="margin-top:4px;">Desenvolvido com HTML5, CSS3 e JavaScript</p>
+    </footer>
+  </div>
+</main>
+
+<!-- ════════════════════════════════════════════════════════════════
+     TELA 2: BRIEFING
+     ════════════════════════════════════════════════════════════════ -->
+<section id="screen-briefing" class="screen" role="main" aria-label="Briefing da missão" aria-hidden="true">
+  <div class="briefing-box">
+    <h2>📋 BRIEFING DA MISSÃO</h2>
+
+    <p>
+      Você foi contratado como <span class="highlight">Analista de Segurança da Informação</span>
+      da <span class="highlight">StelaCore Systems</span>, empresa de tecnologia em crescimento acelerado.
+    </p>
+    <p>
+      A empresa enfrenta <span class="warning">falhas de segurança críticas</span>, pressão regulatória
+      (LGPD/ISO 27001) e ameaças cibernéticas constantes. A diretoria exige redução de riscos,
+      proteção de dados e continuidade operacional.
+    </p>
+    <p>Sua missão é gerir o SGSI da empresa em 4 fases:</p>
+    <ul aria-label="Fases da simulação">
+      <li><strong>FASE 1 – Estruturação:</strong> Escolha os controles de segurança dentro do orçamento disponível.</li>
+      <li><strong>FASE 2 – Operação:</strong> Responda a eventos de segurança do dia a dia.</li>
+      <li><strong>FASE 3 – Crise:</strong> Enfrente um incidente crítico de grande impacto.</li>
+      <li><strong>FASE 4 – Recuperação:</strong> Restaure operações, comunique stakeholders e aplique melhoria contínua.</li>
+    </ul>
+    <p>
+      Cada decisão afeta: <span class="highlight">risco, conformidade, reputação, disponibilidade,
+      maturidade do SGSI, financeiro e satisfação dos clientes</span>.
+    </p>
+    <p class="warning">
+      ⚠️ Decisões erradas custam pontos, aumentam o risco e podem resultar em demissão!
+    </p>
+
+    <div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap;">
+      <button id="btn-accept-mission" class="btn-primary" style="width: auto; padding: 12px 32px;">
+        ✅ ACEITAR MISSÃO
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     TELA 3: FASE 1 – ESTRUTURAÇÃO
+     ════════════════════════════════════════════════════════════════ -->
+<section id="screen-phase1" class="screen" role="main" aria-label="Fase 1: Estruturação do SGSI" aria-hidden="true">
+
+  <header class="phase1-header" role="banner">
+    <div>
+      <h2>FASE 1 &mdash; ESTRUTURAÇÃO DO SGSI</h2>
+      <p class="text-gray" style="font-size:0.74rem;">
+        StelaCore Systems &nbsp;·&nbsp; Selecione os controles de segurança a implementar
+      </p>
+    </div>
+    <div class="phase1-budget" aria-live="polite" aria-label="Orçamento disponível">
+      💰 Orçamento: <span id="budget-remaining">200</span> créditos restantes
+    </div>
+    <div class="phase1-timer-ph1" aria-live="polite" id="phase1-timer" aria-label="Tempo restante na fase de estruturação">
+      ⏱ 120s
+    </div>
+  </header>
+
+  <div class="phase1-body" id="main-content">
+    <p>
+      Clique nos controles para selecioná-los. Respeite o orçamento.
+      Controles não implementados agora podem ser obtidos com decisões corretas nas próximas fases.
+    </p>
+    <div id="controls-grid" class="controls-grid" role="list" aria-label="Controles de segurança disponíveis">
+      <!-- Renderizado por game.js -->
+    </div>
+  </div>
+
+  <footer class="phase1-footer">
+    <button id="btn-start-game" class="btn-primary" style="width: auto; padding: 12px 36px;">
+      ▶ INICIAR OPERAÇÃO
+    </button>
+  </footer>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     TELA 4: DASHBOARD PRINCIPAL DO JOGO
+     ════════════════════════════════════════════════════════════════ -->
+<section id="screen-game" class="screen" role="main" aria-label="Dashboard do Simulador SGSI" aria-hidden="true">
+
+  <!-- Cabeçalho do jogo -->
+  <header class="game-header" role="banner">
+    <div class="game-logo" aria-label="SGSI em Crise">SGSI EM CRISE</div>
+    <div class="game-company" aria-label="Empresa: StelaCore Systems">StelaCore Systems</div>
+    <div class="header-spacer"></div>
+    <div class="game-phase-badge" id="game-phase-badge" aria-live="polite">FASE 2 – OPERAÇÃO</div>
+    <div class="game-timer" id="game-timer" role="timer" aria-label="Tempo restante">03:00</div>
+    <div class="game-player" aria-label="Jogador">
+      Analista: <span id="player-name-header">–</span>
+    </div>
+    <button id="btn-sound" class="btn-icon active" aria-label="Desativar som" title="Alternar som">🔊</button>
+  </header>
+
+  <!-- Barra de status (7 indicadores) -->
+  <section class="status-bar" role="region" aria-label="Indicadores do SGSI" aria-live="polite">
+    <div class="stat-item stat-risk" id="stat-risk" role="group" aria-label="Risco organizacional">
+      <span class="stat-label">Risco</span>
+      <span class="stat-value" aria-live="polite">75%</span>
+      <div class="stat-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Risco: 75%">
+        <div class="stat-bar-fill" style="width:75%"></div>
+      </div>
+    </div>
+    <div class="stat-item stat-compliance" id="stat-compliance" role="group" aria-label="Conformidade">
+      <span class="stat-label">Conformidade</span>
+      <span class="stat-value" aria-live="polite">25%</span>
+      <div class="stat-bar" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+        <div class="stat-bar-fill" style="width:25%"></div>
+      </div>
+    </div>
+    <div class="stat-item stat-reputation" id="stat-reputation" role="group" aria-label="Reputação">
+      <span class="stat-label">Reputação</span>
+      <span class="stat-value" aria-live="polite">50%</span>
+      <div class="stat-bar" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+        <div class="stat-bar-fill" style="width:50%"></div>
+      </div>
+    </div>
+    <div class="stat-item stat-availability" id="stat-availability" role="group" aria-label="Disponibilidade">
+      <span class="stat-label">Disponib.</span>
+      <span class="stat-value" aria-live="polite">80%</span>
+      <div class="stat-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+        <div class="stat-bar-fill" style="width:80%"></div>
+      </div>
+    </div>
+    <div class="stat-item stat-maturity" id="stat-maturity" role="group" aria-label="Maturidade do SGSI">
+      <span class="stat-label">Maturidade</span>
+      <span class="stat-value" aria-live="polite">20%</span>
+      <div class="stat-bar" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
+        <div class="stat-bar-fill" style="width:20%"></div>
+      </div>
+    </div>
+    <div class="stat-item stat-financial" id="stat-financial" role="group" aria-label="Financeiro">
+      <span class="stat-label">Financeiro</span>
+      <span class="stat-value" aria-live="polite">60%</span>
+      <div class="stat-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+        <div class="stat-bar-fill" style="width:60%"></div>
+      </div>
+    </div>
+    <div class="stat-item stat-satisfaction" id="stat-satisfaction" role="group" aria-label="Satisfação dos clientes">
+      <span class="stat-label">Satisfação</span>
+      <span class="stat-value" aria-live="polite">50%</span>
+      <div class="stat-bar" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+        <div class="stat-bar-fill" style="width:50%"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grid principal -->
+  <div class="game-main" id="main-content">
+
+    <!-- Coluna Esquerda: Central de Alertas -->
+    <div class="panel" id="panel-alerts" role="complementary" aria-label="Central de Alertas">
+      <div class="panel-header">
+        <span class="panel-title">Central de Alertas</span>
+        <span class="panel-badge" id="alerts-badge" aria-label="Número de alertas">0</span>
+      </div>
+      <div class="panel-body" id="alerts-body" role="list" aria-label="Lista de alertas ativos" aria-live="polite">
+        <div class="event-idle">
+          <div class="idle-icon" aria-hidden="true">🔍</div>
+          <p class="text-gray" style="font-size:0.75rem;">Nenhum alerta ativo</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Centro: Painel de Eventos / Decisões -->
+    <div class="panel" id="panel-event" role="main" aria-label="Painel de Eventos e Decisões">
+      <div class="panel-header">
+        <span class="panel-title">Painel de Decisões</span>
+      </div>
+      <div class="panel-body" id="event-panel-body" aria-live="assertive" aria-atomic="false">
+        <div class="event-idle">
+          <div class="idle-icon" aria-hidden="true">🛡️</div>
+          <p>Aguardando eventos de segurança...</p>
+          <p class="text-gray" style="font-size:0.72rem;">Monitorando ambiente corporativo</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coluna Direita: Logs + Score -->
+    <div class="panel" id="panel-logs" role="complementary" aria-label="Logs do Sistema">
+      <div class="panel-header">
+        <span class="panel-title">Logs do Sistema</span>
+      </div>
+      <div class="panel-body" id="log-body" aria-live="polite" aria-label="Entradas de log do sistema">
+        <!-- Logs inseridos por game.js -->
+      </div>
+    </div>
+
+    <!-- Linha inferior esquerda/centro: Inbox -->
+    <div class="panel" id="panel-inbox" role="complementary" aria-label="Caixa de entrada de e-mails">
+      <div class="panel-header">
+        <span class="panel-title">Caixa de Entrada</span>
+        <span class="panel-badge" id="inbox-badge" aria-label="E-mails não lidos" style="display:none">0</span>
+      </div>
+      <div id="inbox-list" role="list" aria-label="Lista de e-mails" style="width:220px;border-right:1px solid var(--border);overflow-y:auto;padding:6px;flex-shrink:0;">
+        <div class="inbox-empty">Nenhuma mensagem</div>
+      </div>
+      <div id="inbox-detail" aria-live="polite" aria-label="Conteúdo do e-mail selecionado" style="flex:1;overflow-y:auto;padding:12px;">
+        <p class="text-gray" style="font-size:0.78rem;color:var(--gray-dim);">
+          Selecione um e-mail para visualizar
+        </p>
+      </div>
+    </div>
+
+    <!-- Linha inferior direita: Score / Maturidade -->
+    <div class="panel" id="panel-score" role="complementary" aria-label="Pontuação e Maturidade do SGSI">
+      <div class="panel-header">
+        <span class="panel-title">Pontuação</span>
+      </div>
+      <div class="panel-body">
+        <div class="score-label">PONTOS ACUMULADOS</div>
+        <div class="score-main" id="score-value" aria-live="polite" aria-label="Pontuação atual">0</div>
+        <div class="maturity-display">
+          <div class="score-label">MATURIDADE DO SGSI</div>
+          <div class="maturity-level-text" id="maturity-level" aria-live="polite">Crítico</div>
+          <div class="maturity-desc" id="maturity-desc">SGSI inexistente. Empresa altamente vulnerável.</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- .game-main -->
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     TELA 5: RESULTADO FINAL
+     ════════════════════════════════════════════════════════════════ -->
+<section id="screen-result" class="screen" role="main" aria-label="Resultado final da simulação" aria-hidden="true">
+  <div class="result-container" id="result-container">
+
+    <header class="result-header">
+      <div class="result-company">TECHCORE SOLUTIONS &nbsp;·&nbsp; RELATÓRIO DE DESEMPENHO</div>
+      <h1 class="result-title" id="result-title" aria-live="polite">–</h1>
+      <div class="result-role" id="result-role">–</div>
+      <div class="result-player-name" id="result-player">–</div>
+    </header>
+
+    <div class="result-score-section" aria-label="Pontuação final">
+      <div>
+        <div class="result-score-big" id="result-score" aria-label="Pontuação final">–</div>
+        <div class="result-score-label">PONTUAÇÃO FINAL (0–100)</div>
+      </div>
+      <div>
+        <div class="result-score-big" id="result-maturity" style="font-size:1.8rem;">–</div>
+        <div class="result-score-label">MATURIDADE DO SGSI</div>
+      </div>
+    </div>
+
+    <!-- Grid de indicadores finais -->
+    <div class="result-stats-grid" role="region" aria-label="Indicadores finais">
+      <div class="result-stat-item">
+        <div class="result-stat-val" id="rs-risk" style="color:var(--red)">–</div>
+        <div class="result-stat-name">Risco</div>
+      </div>
+      <div class="result-stat-item">
+        <div class="result-stat-val" id="rs-compliance" style="color:var(--blue)">–</div>
+        <div class="result-stat-name">Conform.</div>
+      </div>
+      <div class="result-stat-item">
+        <div class="result-stat-val" id="rs-reputation" style="color:var(--green)">–</div>
+        <div class="result-stat-name">Reputação</div>
+      </div>
+      <div class="result-stat-item">
+        <div class="result-stat-val" id="rs-availability" style="color:var(--green-dim)">–</div>
+        <div class="result-stat-name">Disponib.</div>
+      </div>
+      <div class="result-stat-item">
+        <div class="result-stat-val" id="rs-maturity" style="color:var(--orange)">–</div>
+        <div class="result-stat-name">Maturidade</div>
+      </div>
+      <div class="result-stat-item">
+        <div class="result-stat-val" id="rs-financial" style="color:var(--yellow)">–</div>
+        <div class="result-stat-name">Financeiro</div>
+      </div>
+      <div class="result-stat-item">
+        <div class="result-stat-val" id="rs-satisfaction" style="color:var(--blue)">–</div>
+        <div class="result-stat-name">Satisfação</div>
+      </div>
+      <div class="result-stat-item">
+        <div class="result-stat-val" id="rs-score" style="color:var(--green)">–</div>
+        <div class="result-stat-name">Score</div>
+      </div>
+    </div>
+
+    <blockquote class="result-message" id="result-message" aria-label="Avaliação de desempenho">–</blockquote>
+
+    <p class="result-quote">
+      "Em Segurança da Informação, decisões erradas custam milhões."
+    </p>
+
+    <div class="result-actions">
+      <button id="btn-save-image" class="btn-secondary">
+        💾 SALVAR RESULTADO (PNG)
+      </button>
+      <button id="btn-restart" class="btn-secondary btn-small" style="border-color:var(--gray);color:var(--gray);">
+        ↺ NOVA SIMULAÇÃO
+      </button>
+    </div>
+
+    <p class="result-date" id="result-date"></p>
+  </div>
+</section>
+
+<!-- Scripts -->
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+
+</body>
+</html>
