@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-label="Arquitetura front-end do SGSI em Crise">
+  <rect width="1280" height="560" fill="#060c06"/>
+  <text x="60" y="70" fill="#00ff41" font-family="Courier New, monospace" font-size="38" font-weight="700">Arquitetura Front-end</text>
+
+  <g font-family="Courier New, monospace" font-size="18">
+    <rect x="60" y="120" width="280" height="110" rx="10" fill="#0d1a0d" stroke="#00ff41"/>
+    <text x="85" y="165" fill="#e8ffe8">index.html</text>
+    <text x="85" y="194" fill="#a9c8a9">Estrutura das telas e painéis</text>
+
+    <rect x="500" y="120" width="280" height="110" rx="10" fill="#1a120b" stroke="#ff6b00"/>
+    <text x="525" y="165" fill="#ffe8d8">css/style.css</text>
+    <text x="525" y="194" fill="#e1b994">Tema cyberpunk + acessibilidade</text>
+
+    <rect x="940" y="120" width="280" height="110" rx="10" fill="#0d1a0d" stroke="#00ff41"/>
+    <text x="965" y="165" fill="#e8ffe8">js/game.js</text>
+    <text x="965" y="194" fill="#a9c8a9">Motor da simulação e timers</text>
+
+    <rect x="280" y="330" width="280" height="110" rx="10" fill="#0d1a0d" stroke="#00bfff"/>
+    <text x="305" y="375" fill="#d9f5ff">js/data.js</text>
+    <text x="305" y="404" fill="#9ac7d8">Eventos, fases e pontuação</text>
+
+    <rect x="720" y="330" width="280" height="110" rx="10" fill="#0d1a0d" stroke="#00bfff"/>
+    <text x="745" y="375" fill="#d9f5ff">js/audio.js</text>
+    <text x="745" y="404" fill="#9ac7d8">Feedback sonoro procedural</text>
+  </g>
+
+  <g stroke="#8ab68a" stroke-width="2" marker-end="url(#arrow)">
+    <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L0,6 L6,3 z" fill="#8ab68a"/>
+      </marker>
+    </defs>
+    <line x1="340" y1="175" x2="500" y2="175"/>
+    <line x1="780" y1="175" x2="940" y2="175"/>
+    <line x1="1060" y1="230" x2="860" y2="330"/>
+    <line x1="200" y1="230" x2="400" y2="330"/>
+  </g>
+
+  <text x="60" y="510" fill="#648864" font-family="Courier New, monospace" font-size="16">Projeto 100% estático: sem backend, sem banco, sem dependências externas.</text>
+</svg>

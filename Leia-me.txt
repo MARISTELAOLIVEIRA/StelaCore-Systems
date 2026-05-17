@@ -1,0 +1,437 @@
+SGSI EM CRISE
+Simulador Gamificado de Gestão de Segurança da Informação desenvolvido apenas com HTML5, CSS e JavaScript
+Prof.ª Maristela Oliveira
+
+Versão: 1.0
+Categoria: Simulação Estratégica Educacional
+Disciplina: Gestão de Segurança da Informação
+Metodologia: Aprendizagem em Ação + Gamificação + Simulação Imersiva
+Público-alvo: Cursos Técnicos, Graduação e Formação Profissional em TI/Cibersegurança
+
+VISÃO GERAL DO PROJETO
+
+O SGSI em Crise é um simulador educacional imersivo que coloca os alunos no papel de uma equipe responsável pela Segurança da Informação de uma empresa fictícia.
+Obs: para Liberar o acesso o aluno deve inserir o nome e sobrenome para que ao final possa salvar em imagem o resultado
+
+Durante a simulação, os participantes enfrentam:
+
+ataques cibernéticos;
+auditorias;
+falhas humanas;
+pressão da diretoria;
+vazamentos de dados;
+incidentes críticos;
+decisões estratégicas;
+crises operacionais.
+
+O objetivo não é apenas “ganhar pontos”, mas desenvolver:
+
+raciocínio crítico;
+tomada de decisão;
+gestão de riscos;
+pensamento estratégico;
+resposta a incidentes;
+aplicação prática do SGSI e da ISO 27001.
+OBJETIVO PEDAGÓGICO
+
+O sistema foi criado para:
+
+consolidar conceitos de SGSI;
+aumentar retenção de conteúdo;
+estimular aprendizagem ativa;
+promover trabalho em equipe;
+desenvolver visão de governança em Segurança da Informação.
+
+O jogo transforma teoria em experiência prática.
+
+CONCEITOS TRABALHADOS
+
+O simulador aborda:
+
+Gestão de Segurança da Informação
+SGSI
+ISO/IEC 27001
+ISO/IEC 27002
+Governança
+Compliance
+Gestão de Riscos
+identificação de ativos;
+ameaças;
+vulnerabilidades;
+impacto;
+risco residual.
+Resposta a Incidentes
+contenção;
+erradicação;
+recuperação;
+comunicação.
+Melhoria Contínua
+ciclo PDCA;
+auditoria;
+revisão de controles;
+maturidade do SGSI.
+Segurança Organizacional
+cultura de segurança;
+conscientização;
+políticas;
+treinamento.
+PROPOSTA NARRATIVA
+
+Os alunos assumem o cargo de:
+
+Analistas de Segurança da Informação
+
+Eles foram contratados pela empresa fictícia:
+
+TechCore Solutions
+
+A empresa está passando por:
+
+crescimento acelerado;
+falhas de segurança;
+pressão regulatória;
+ameaças cibernéticas constantes.
+
+A diretoria exige:
+
+redução de riscos;
+proteção de dados;
+conformidade;
+continuidade operacional.
+
+Os jogadores precisam impedir:
+
+falência;
+vazamentos;
+multas;
+perda de clientes;
+ataques devastadores.
+EXPERIÊNCIA IMERSIVA
+
+O sistema deve transmitir sensação de:
+
+SOC (Security Operations Center);
+central de monitoramento;
+ambiente corporativo real;
+crise cibernética em andamento.
+ELEMENTOS VISUAIS
+Interface estilo Cybersecurity Dashboard
+
+Tema:
+
+escuro;
+verde neon;
+vermelho crítico;
+amarelo alerta;
+azul informativo.
+
+Inspirado em:
+
+SOCs reais;
+terminais Linux;
+centros de operações;
+filmes/séries de cibersegurança.
+EFEITOS VISUAIS
+O jogo terá:
+Notificações em tempo real
+
+Exemplo:
+“ALERTA: Tentativa de login suspeita detectada.”
+
+Chegada de e-mails
+
+Com:
+
+som;
+animação;
+ícone piscando;
+prioridade crítica.
+Logs simulados
+
+Exemplo:
+[INFO] Backup iniciado
+[WARNING] Acesso suspeito detectado
+[CRITICAL] Criptografia em massa identificada
+
+Tela de crise
+
+Durante ataques:
+
+piscadas vermelhas;
+alertas sonoros;
+mensagens urgentes;
+contagem regressiva.
+Pop-ups corporativos
+
+Exemplo:
+“Diretoria exige resposta imediata.”
+
+Barras de status
+
+A empresa terá indicadores em tempo real:
+
+risco organizacional;
+conformidade;
+reputação;
+disponibilidade;
+maturidade do SGSI;
+financeiro;
+satisfação dos clientes.
+MECÂNICA PRINCIPAL
+
+Os grupos devem tomar decisões estratégicas.
+
+Cada decisão afeta:
+
+pontuação;
+risco;
+reputação;
+continuidade;
+conformidade;
+financeiro.
+SISTEMA DE DECISÕES
+
+Exemplo:
+
+Evento:
+
+“Funcionário clicou em phishing.”
+
+Escolhas possíveis:
+Isolar estação
+Ignorar alerta
+Restaurar backup
+Comunicar diretoria
+Acionar plano de resposta
+
+Cada ação possui consequências reais.
+
+SISTEMA DE PONTUAÇÃO
+
+Os jogadores ganham ou perdem pontos conforme:
+
+qualidade técnica;
+rapidez;
+governança;
+organização;
+prevenção;
+comunicação.
+EXEMPLOS DE PONTUAÇÃO
+Ação	Resultado
+Implementar MFA	+20
+Backup automatizado	+25
+Ignorar incidente	-40
+Sem plano de resposta	-50
+Treinamento realizado	+15
+Criptografia implementada	+20
+SISTEMA DE MATURIDADE
+
+O jogo mede:
+
+maturidade do SGSI;
+capacidade operacional;
+cultura de segurança.
+
+Níveis:
+
+Crítico
+Fraco
+Básico
+Intermediário
+Avançado
+Excelente
+EVENTOS DINÂMICOS
+
+O sistema dispara eventos aleatórios.
+
+TIPOS DE EVENTOS
+Incidentes
+ransomware;
+phishing;
+vazamento;
+insider threat;
+DDoS.
+Auditorias
+ISO 27001;
+LGPD;
+auditoria interna;
+auditoria externa.
+Pressão Executiva
+CEO exige solução;
+cliente ameaçando sair;
+mídia divulgando incidente.
+Problemas Humanos
+senha fraca;
+compartilhamento indevido;
+engenharia social;
+erro operacional.
+SISTEMA DE TEMPO
+
+A crise evolui continuamente.
+
+Exemplo:
+
+quanto mais demoram,
+maior o impacto.
+
+Isso força:
+
+priorização;
+comunicação;
+tomada rápida de decisão.
+FASES DO JOGO
+FASE 1 — Estruturação
+
+Os grupos:
+
+analisam cenário;
+escolhem controles;
+montam SGSI inicial.
+FASE 2 — Operação
+
+O sistema começa:
+
+envio de alertas;
+e-mails;
+auditorias;
+falhas internas.
+FASE 3 — Crise
+
+Grande incidente:
+
+ransomware;
+vazamento;
+indisponibilidade;
+ataque interno.
+FASE 4 — Recuperação
+
+Os grupos devem:
+
+restaurar operações;
+comunicar stakeholders;
+revisar falhas;
+aplicar melhoria contínua.
+FASE 5 — Resultado Final
+
+O sistema calcula:
+
+maturidade;
+perdas;
+eficiência;
+conformidade;
+reputação.
+SISTEMA DE CARREIRA
+
+No final do jogo os alunos recebem um resultado profissional.
+
+RESULTADOS POSSÍVEIS
+Excelente desempenho
+PROMOVIDO
+
+Cargo:
+
+Coordenador de Segurança
+Gestor de Segurança
+CISO Júnior
+Bom desempenho
+MANTIDO NA EQUIPE
+
+Reconhecimento e bônus.
+
+Desempenho mediano
+ADVERTÊNCIA
+
+Empresa sofreu impactos.
+
+Desempenho ruim
+DEMITIDO
+
+A empresa sofreu:
+
+prejuízo;
+vazamento;
+perda de clientes;
+multa LGPD.
+COMPONENTE PSICOLÓGICO
+
+O simulador deve gerar:
+
+pressão;
+urgência;
+tensão;
+responsabilidade.
+
+Mas de forma divertida e educativa.
+
+DIFERENCIAL EDUCACIONAL
+
+O sistema:
+
+não é apenas quiz;
+não é apenas perguntas;
+não é apenas slides.
+
+É uma:
+
+EXPERIÊNCIA DE TOMADA DE DECISÃO
+TECNOLOGIAS
+Front-end
+HTML5
+CSS3
+JavaScript
+RECURSOS TÉCNICOS PREVISTOS
+Interface
+Dashboard responsivo
+Painéis dinâmicos
+Animações CSS
+Alertas em tempo real
+Sistema
+Eventos randômicos
+Pontuação automática
+Temporizador
+Logs simulados
+Sistema de fases
+Áudio
+alerta crítico;
+chegada de e-mail;
+sirene de incidente;
+confirmação de ação.
+ESTRUTURA VISUAL
+Painéis principais
+Central de Alertas
+Caixa de Entrada
+Logs do Sistema
+Indicadores do SGSI
+Painel de Decisões
+Ranking
+Status Organizacional
+OBJETIVO FINAL
+
+O aluno deve compreender que:
+
+Segurança da Informação não é apenas tecnologia.
+
+É:
+
+gestão;
+processos;
+pessoas;
+governança;
+estratégia;
+melhoria contínua.
+POSSÍVEIS EXPANSÕES FUTURAS
+multiplayer online;
+ranking entre turmas;
+modo competitivo;
+inteligência artificial;
+cenários customizados;
+integração com banco de dados;
+modo professor;
+geração automática de relatórios;
+certificados de conclusão;
+sistema de achievements.
+FRASE FINAL DO JOGO
+“Em Segurança da Informação, decisões erradas custam milhões.”
+
+Estilo CyberPunk nas cores preto, branco e verde e laranja neon, deve ser utilizado também por deficiêntes VISUAIS
+

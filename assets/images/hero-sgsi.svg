@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="SGSI em Crise - Simulador Gamificado">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050a05"/>
+      <stop offset="100%" stop-color="#0f1a0f"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00ff41" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ff6b00" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <g stroke="#173017" stroke-width="1" opacity="0.55">
+    <path d="M0 80h1280"/><path d="M0 160h1280"/><path d="M0 240h1280"/>
+    <path d="M0 320h1280"/><path d="M0 400h1280"/><path d="M0 480h1280"/><path d="M0 560h1280"/>
+    <path d="M160 0v640"/><path d="M320 0v640"/><path d="M480 0v640"/><path d="M640 0v640"/>
+    <path d="M800 0v640"/><path d="M960 0v640"/><path d="M1120 0v640"/>
+  </g>
+
+  <rect x="70" y="70" width="1140" height="500" rx="18" fill="#071007" stroke="url(#line)" stroke-width="2"/>
+  <text x="120" y="170" fill="#00ff41" font-family="Courier New, monospace" font-size="64" font-weight="700" filter="url(#glow)">SGSI EM CRISE</text>
+  <text x="124" y="215" fill="#ff6b00" font-family="Courier New, monospace" font-size="23" font-weight="700">Simulador Gamificado de Gestão de Segurança da Informação</text>
+
+  <g transform="translate(120,260)">
+    <rect width="480" height="250" rx="12" fill="#0a140a" stroke="#1d3a1d"/>
+    <text x="20" y="40" fill="#e8ffe8" font-family="Courier New, monospace" font-size="22">Objetivo pedagógico</text>
+    <text x="20" y="80" fill="#9dbe9d" font-family="Courier New, monospace" font-size="18">• Tomada de decisão sob pressão</text>
+    <text x="20" y="115" fill="#9dbe9d" font-family="Courier New, monospace" font-size="18">• Aplicação prática de ISO 27001</text>
+    <text x="20" y="150" fill="#9dbe9d" font-family="Courier New, monospace" font-size="18">• Gestão de risco, continuidade e crise</text>
+    <text x="20" y="185" fill="#9dbe9d" font-family="Courier New, monospace" font-size="18">• Aprendizagem ativa em equipe</text>
+  </g>
+
+  <g transform="translate(660,260)">
+    <rect width="500" height="250" rx="12" fill="#0a140a" stroke="#3b2a16"/>
+    <text x="20" y="40" fill="#ffe2cc" font-family="Courier New, monospace" font-size="22">Fases da simulação</text>
+    <text x="20" y="84" fill="#ffb380" font-family="Courier New, monospace" font-size="18">1. Estruturação</text>
+    <text x="20" y="118" fill="#ffb380" font-family="Courier New, monospace" font-size="18">2. Operação</text>
+    <text x="20" y="152" fill="#ffb380" font-family="Courier New, monospace" font-size="18">3. Crise</text>
+    <text x="20" y="186" fill="#ffb380" font-family="Courier New, monospace" font-size="18">4. Recuperação</text>
+    <text x="20" y="220" fill="#ffb380" font-family="Courier New, monospace" font-size="18">5. Resultado final</text>
+  </g>
+
+  <text x="120" y="545" fill="#6e8f6e" font-family="Courier New, monospace" font-size="16">Prof.ª Maristela Oliveira • TechCore Solutions • HTML5 + CSS3 + JavaScript</text>
+</svg>
